@@ -180,4 +180,6 @@ Backend EC2 được đặt trong một VPC và được gắn với một secur
 - Hệ thống lưu trữ bền vững (persistent storage) cho dữ liệu người dùng, hồ sơ, xã hội, phòng và bảng xếp hạng đã thống nhất.
 
 #### Giá trị dài hạn
+
 Bản phát hành trên web có thể giúp nhóm giới thiệu trò chơi, thu thập phản hồi từ người chơi trước khi phát hành chính thức và phát hiện các vấn đề về gameplay hoặc khả năng sử dụng (usability). Dữ liệu sử dụng và việc thu thập phản hồi nên được thiết kế một cách rõ ràng (một đường link/form phản hồi trong game, hoặc tích hợp sau khi ra mắt); cả hai hiện chưa được trình bày chi tiết trong các sơ đồ.
+
