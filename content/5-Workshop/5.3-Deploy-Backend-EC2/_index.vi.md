@@ -1,231 +1,173 @@
 ---
-title: "Chuẩn bị môi trường và tài nguyên"
+title: "Triển khai Backend trên Amazon EC2"
 date: 2026-12-11
-weight: 2
+weight: 3
 chapter: false
-pre: " <b> 5.2. </b> "
+pre: " <b> 5.3. </b> "
 ---
 
-#### Tổng quan môi trường AWS
+#### Cấu hình EC2 Instance và bảo mật
 
-Trước khi triển khai ứng dụng P.M.B, cần chuẩn bị và kiểm tra môi trường AWS cùng các tài nguyên cần thiết.
+Backend của P.M.B được triển khai trên Amazon EC2 sử dụng hệ điều hành **Amazon Linux 2023** tại Region `ap-southeast-1` (Singapore).
 
-Dự án sử dụng **Asia Pacific (Singapore) Region (`ap-southeast-1`)**. Các tài nguyên AWS được sử dụng để triển khai và vận hành ứng dụng bao gồm:
+EC2 instance sử dụng cấu hình sau:
 
-| **Tài nguyên AWS** | **Tên / Cấu hình** | **Mục đích sử dụng** |
-| :--- | :--- | :--- |
-| Amazon EC2 | `PMB-Backend-Server` | Vận hành backend Node.js và Socket.IO. |
-| Amazon S3 | `pmb-frontend-2026-454069074835` | Lưu trữ các tệp ứng dụng frontend. |
-| Amazon CloudFront | `E34HULIZ21T6DG` | Phân phối nội dung frontend và định tuyến yêu cầu API, Socket.IO đến backend. |
-| IAM Role | `PMB-EC2-Role` | Cung cấp quyền truy cập các dịch vụ AWS cần thiết cho EC2. |
-| Security Group | `PMB-EC2-SG` | Kiểm soát lưu lượng mạng vào và ra của EC2. |
-| Amazon CloudWatch | `/pmb/backend` | Lưu trữ nhật ký backend và cung cấp dữ liệu giám sát. |
-| MongoDB Atlas | Dịch vụ cơ sở dữ liệu bên ngoài | Lưu trữ dữ liệu ứng dụng và multiplayer. |
-
-Các tài nguyên AWS đã được khởi tạo trong quá trình triển khai P.M.B. Vì vậy, phần này tập trung vào việc kiểm tra môi trường hiện có thay vì tạo thêm các tài nguyên trùng lặp.
-
-<img width="1917" height="927" alt="region" src="https://github.com/user-attachments/assets/2623f2ad-3578-4d4b-ab26-412dfa455190" />
-
-#### Tài khoản và công cụ
-
-| **Yêu cầu** | **Chi tiết** |
+| **Cấu hình** | **Giá trị** |
 | :--- | :--- |
-| AWS Account | Tài khoản AWS cá nhân, Region triển khai: `ap-southeast-1` (Singapore). |
-| AWS CLI | Phiên bản 2, được cấu hình với AWS identity có các quyền phù hợp để thao tác trong môi trường triển khai P.M.B. |
-| AWS Management Console | Sử dụng để cấu hình và quản lý EC2, S3, CloudFront, IAM, Systems Manager và CloudWatch. |
-| Node.js | Phiên bản 22.23.5, được sử dụng để vận hành backend Express và Socket.IO trên EC2. |
-| npm | Sử dụng để cài đặt các thư viện Node.js và build ứng dụng frontend. |
-| Git / GitHub | Sử dụng để quản lý và truy xuất mã nguồn P.M.B từ repository của dự án. |
-| AWS Systems Manager | Sử dụng Session Manager để truy cập EC2 backend mà không cần SSH. |
-| MongoDB Atlas | Dịch vụ cơ sở dữ liệu bên ngoài được backend sử dụng để lưu trữ dữ liệu ứng dụng và multiplayer. |
-| Web Browser | Sử dụng để truy cập và kiểm thử ứng dụng P.M.B sau khi triển khai. |
+| Instance Name | `PMB-Backend-Server` |
+| Operating System | Amazon Linux 2023 |
+| Instance Type | `t3.micro` |
+| Instance ID | `i-02ebaeb050cc751d5` |
+| VPC | `vpc-04603484b55c093e` |
+| Subnet | `subnet-0b74253f8ca3cd1e9` |
+| Security Group | `PMB-EC2-SG` |
+| IAM Role | `PMB-EC2-Role` |
+| Backend Port | `3000` |
 
-#### Các quyền IAM cần thiết
+Instance được gắn IAM Role `PMB-EC2-Role`, cung cấp các quyền cần thiết để sử dụng Systems Manager và vận hành CloudWatch Agent.
 
-AWS Identity and Access Management (IAM) được sử dụng để quản lý quyền truy cập vào các tài nguyên và dịch vụ AWS.
+<img width="1917" height="927" alt="ec2-instance" src="https://github.com/user-attachments/assets/20f9ef38-6e95-460c-b1d4-f25404dc60f5" />
 
-AWS identity được sử dụng trong quá trình triển khai cần có đủ quyền để kiểm tra và quản lý các tài nguyên thuộc hạ tầng P.M.B.
+**Cấu hình Security Group**
 
-Policy dưới đây là một cấu hình tham khảo dành cho môi trường triển khai P.M.B. Policy bao gồm các quyền thường dùng như kiểm tra tài nguyên EC2, tải tệp frontend lên S3, tạo CloudFront invalidation, truy cập backend thông qua Systems Manager và xem nhật ký trên CloudWatch.
+Security Group `PMB-EC2-SG` được sử dụng để kiểm soát lưu lượng mạng đến EC2 backend. Inbound Rule cho phép lưu lượng TCP qua port `3000` từ AWS-managed CloudFront origin-facing prefix list.
 
-Có thể gắn policy này hoặc một policy tương đương với phạm vi quyền được giới hạn phù hợp vào IAM identity sử dụng cho quá trình triển khai, sau khi kiểm tra các thao tác thực tế cần thực hiện.
+Cấu hình này cho phép CloudFront chuyển tiếp các yêu cầu API và Socket.IO đến backend mà không cần mở port `3000` cho toàn bộ Internet.
 
-```json id="6nkxq2"
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "EC2Management",
-      "Effect": "Allow",
-      "Action": [
-        "ec2:DescribeInstances",
-        "ec2:DescribeInstanceStatus",
-        "ec2:DescribeSecurityGroups",
-        "ec2:DescribeNetworkInterfaces",
-        "ec2:StartInstances",
-        "ec2:StopInstances",
-        "ec2:RebootInstances"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "FrontendS3Deployment",
-      "Effect": "Allow",
-      "Action": [
-        "s3:ListBucket",
-        "s3:GetBucketLocation"
-      ],
-      "Resource": "arn:aws:s3:::pmb-frontend-2026-454069074835"
-    },
-    {
-      "Sid": "FrontendS3ObjectManagement",
-      "Effect": "Allow",
-      "Action": [
-        "s3:PutObject",
-        "s3:GetObject",
-        "s3:DeleteObject",
-        "s3:AbortMultipartUpload",
-        "s3:ListMultipartUploadParts"
-      ],
-      "Resource": "arn:aws:s3:::pmb-frontend-2026-454069074835/*"
-    },
-    {
-      "Sid": "CloudFrontManagement",
-      "Effect": "Allow",
-      "Action": [
-        "cloudfront:ListDistributions",
-        "cloudfront:GetDistribution",
-        "cloudfront:GetDistributionConfig",
-        "cloudfront:CreateInvalidation",
-        "cloudfront:GetInvalidation"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "IAMRoleInspection",
-      "Effect": "Allow",
-      "Action": [
-        "iam:GetRole",
-        "iam:ListAttachedRolePolicies",
-        "iam:ListRolePolicies",
-        "iam:GetRolePolicy"
-      ],
-      "Resource": "arn:aws:iam::*:role/PMB-EC2-Role"
-    },
-    {
-      "Sid": "SystemsManagerSessionAccess",
-      "Effect": "Allow",
-      "Action": [
-        "ssm:StartSession",
-        "ssm:ResumeSession",
-        "ssm:TerminateSession",
-        "ssm:DescribeSessions",
-        "ssm:DescribeInstanceInformation",
-        "ssm:GetConnectionStatus"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "CloudWatchLogAccess",
-      "Effect": "Allow",
-      "Action": [
-        "logs:DescribeLogGroups",
-        "logs:DescribeLogStreams",
-        "logs:GetLogEvents",
-        "logs:FilterLogEvents"
-      ],
-      "Resource": "arn:aws:logs:ap-southeast-1:*:log-group:/pmb/backend:*"
-    },
-    {
-      "Sid": "CloudWatchMetricsAccess",
-      "Effect": "Allow",
-      "Action": [
-        "cloudwatch:ListMetrics",
-        "cloudwatch:GetMetricData",
-        "cloudwatch:GetMetricStatistics"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "VerifyAWSIdentity",
-      "Effect": "Allow",
-      "Action": [
-        "sts:GetCallerIdentity"
-      ],
-      "Resource": "*"
-    }
-  ]
-}
+EC2 instance được truy cập thông qua **AWS Systems Manager Session Manager**, do đó không cần tạo inbound SSH rule cho quy trình quản trị thông thường.
+
+<img width="1917" height="932" alt="security-group" src="https://github.com/user-attachments/assets/191c9c57-1c8b-4b66-b557-6b3647578e89" />
+
+
+#### Triển khai Backend và cấu hình Service
+
+Backend được xây dựng bằng Node.js, Express và Socket.IO. Hệ thống xử lý các yêu cầu API và giao tiếp multiplayer theo thời gian thực của ứng dụng P.M.B.
+
+**1. Truy cập EC2 Instance**
+
+Mở AWS Management Console và thực hiện các bước sau:
+
+1. Truy cập Amazon EC2 → Instances.
+2. Chọn instance `PMB-Backend-Server`.
+3. Chọn **Connect**.
+4. Mở tab **Session Manager**.
+5. Chọn **Connect** để bắt đầu phiên terminal.
+
+<img width="1917" height="928" alt="ssm-session-1" src="https://github.com/user-attachments/assets/e9f55a2a-66da-4302-8d30-66aa96aa9b95" />
+
+<img width="1917" height="927" alt="ssm-session-2" src="https://github.com/user-attachments/assets/5805fe13-c832-46e7-ac7c-c1b953eeed2c" />
+
+**2. Kiểm tra môi trường Backend**
+
+Sau khi kết nối với EC2 instance, kiểm tra phiên bản Node.js và npm đã được cài đặt:
+
+```bash
+node --version
+npm --version
 ```
 
-**Lưu ý:** Policy trên là cấu hình tham khảo theo hạ tầng P.M.B và có thể cần điều chỉnh tùy theo quy trình triển khai thực tế. Một số thao tác AWS, bao gồm truy vấn thông tin tài nguyên và sử dụng Systems Manager Session Manager, có thể yêu cầu quyền với phạm vi tài nguyên `*` hoặc các quyền bổ sung theo từng tài nguyên. Cần kiểm thử và giới hạn quyền ở mức phù hợp khi có thể. Policy này không cấp quyền tạo hoặc chỉnh sửa IAM Role.
+Backend đang triển khai sử dụng Node.js phiên bản `22.23.5`.
 
-**IAM Role dành cho EC2 Instance**
+Mã nguồn dự án được lưu tại:
 
-Ngoài IAM identity sử dụng trong quá trình triển khai, EC2 backend còn sử dụng một IAM Role riêng có tên `PMB-EC2-Role`. Role này cung cấp các quyền cần thiết cho ứng dụng đang chạy và môi trường giám sát.
-
-Role được gắn các policy sau:
-
-| **Policy** | **Mục đích sử dụng** |
-| :--- | :--- |
-| `AmazonSSMManagedInstanceCore` | Cho phép EC2 giao tiếp với AWS Systems Manager và hỗ trợ truy cập thông qua Session Manager. |
-| `CloudWatchAgentServerPolicy` | Cho phép CloudWatch Agent gửi dữ liệu giám sát và nhật ký ứng dụng đến Amazon CloudWatch. |
-| `PMB-Frontend-S3-Upload` | Cung cấp các quyền S3 cần thiết cho quy trình triển khai frontend đã cấu hình. |
-| `PMB-Read-Backend-Logs` | Cung cấp quyền đọc log stream của backend P.M.B. |
-
-Role này được gắn trực tiếp vào EC2 instance `PMB-Backend-Server`. Các quyền của role phục vụ hoạt động của instance và được quản lý riêng biệt với quyền của IAM identity sử dụng bởi người triển khai.
-
-<img width="1917" height="927" alt="region" src="https://github.com/user-attachments/assets/2d7c595e-afb1-40ca-81c8-80e98b624b2a" />
-
-#### Chuẩn bị môi trường phát triển cục bộ (Tùy chọn)
-
-Mã nguồn P.M.B được quản lý thông qua GitHub. Để chuẩn bị môi trường phát triển cục bộ, trước tiên truy xuất repository của dự án:
-
-```bash id="khbo7x"
-git clone https://github.com/squarzyy/GW_AWS-group---FCAJ-2026.git
-cd GW_AWS-group---FCAJ-2026
+```bash
+/home/ssm-user/pmb
 ```
 
-Cài đặt các thư viện cần thiết trong thư mục frontend và backend tương ứng theo cấu trúc `package.json` của từng phần:
+Truy cập thư mục dự án và kiểm tra cấu trúc mã nguồn:
 
-```bash id="j1u4f2"
-npm install
+```bash
+cd /home/ssm-user/pmb
+ls
 ```
 
-Đối với frontend, tạo bản build production bằng lệnh build đã được cấu hình trong dự án:
+Tệp khởi chạy chính của backend nằm tại:
 
-```bash id="r82737"
-npm run build
+```text
+server/src/server.js
 ```
 
-Backend có thể được khởi chạy bằng npm script tương ứng cùng với các biến môi trường cần thiết.
+**3. Cấu hình môi trường Backend**
 
-**Lưu ý:** Môi trường phát triển cục bộ cần được cấu hình đầy đủ các biến môi trường. MongoDB Atlas connection string và những thông tin xác thực nhạy cảm khác phải được lưu trữ an toàn, không đưa vào Git repository.
+Backend yêu cầu các biến môi trường để thiết lập cấu hình khi vận hành, bao gồm:
 
-#### Kiểm tra cấu hình AWS CLI
+- `PORT` – Port lắng nghe của backend, được cấu hình là `3000`.
+- `NODE_ENV` – Môi trường vận hành, được cấu hình là `production`.
+- `MONGODB_URI` – Connection string kết nối đến MongoDB Atlas.
+- `MONGODB_DB` – Tên database, được cấu hình là `pass_me_bro`.
 
-Trước khi thực hiện các thao tác với AWS, cần kiểm tra AWS CLI đã được cấu hình đúng AWS identity và Region triển khai hay chưa.
+MongoDB Atlas connection string phải được cấu hình an toàn trên EC2 instance. Không hiển thị thông tin xác thực nhạy cảm trong ảnh chụp terminal hoặc đưa chúng vào Git repository.
 
-Kiểm tra AWS identity hiện tại:
+**4. Cấu hình Backend bằng systemd Service**
 
-```bash id="lryu79"
-aws sts get-caller-identity
+Backend được quản lý bằng `systemd` thông qua service `pmb-backend.service`. Cách cấu hình này cho phép ứng dụng chạy dưới nền và tự động khởi động lại khi service gặp lỗi hoặc EC2 instance khởi động lại.
+
+Service sử dụng lệnh thực thi sau:
+
+```ini
+[Service]
+ExecStart=/usr/bin/node /home/ssm-user/pmb/server/src/server.js
+Restart=always
 ```
 
-Kiểm tra Region mặc định đã cấu hình:
+Service được cấu hình để chạy ứng dụng backend bằng Node.js runtime đã cài đặt trên instance.
 
-```bash id="0ht0se"
-aws configure get region
+Kiểm tra trạng thái service:
+
+```bash
+sudo systemctl status pmb-backend.service
 ```
 
-Region mong đợi:
+Khởi động lại backend sau khi cập nhật cấu hình hoặc mã nguồn:
 
-```text id="i17yuv"
-ap-southeast-1
+```bash
+sudo systemctl restart pmb-backend.service
 ```
 
-Kết quả trả về giúp xác nhận AWS identity và Region đang được sử dụng trước khi tiếp tục triển khai và quản lý tài nguyên.
+Kích hoạt service tự động khởi chạy khi EC2 instance khởi động:
 
-**Lưu ý bảo mật:** Không đưa AWS Access Key, Secret Access Key, Session Token, mật khẩu cơ sở dữ liệu hoặc MongoDB connection string vào ảnh chụp màn hình và các tệp báo cáo.
+```bash
+sudo systemctl enable pmb-backend.service
+```
 
-Các phần tiếp theo sẽ trình bày cách triển khai backend trên Amazon EC2, lưu trữ frontend trên Amazon S3, cấu hình CloudFront và giám sát ứng dụng bằng Amazon CloudWatch.
+<img width="1917" height="226" alt="backend-service" src="https://github.com/user-attachments/assets/cf82ee9f-237c-48b2-985c-76b41ea5f763" />
+
+#### Kiểm tra hoạt động của Backend
+
+Sau khi khởi chạy service, cần kiểm tra backend để xác nhận ứng dụng đang hoạt động bình thường.
+
+**1. Kiểm tra systemd Service**
+
+Thực hiện lệnh:
+
+```bash
+sudo systemctl status pmb-backend.service
+```
+
+Trạng thái mong đợi của service là `active (running)`.
+
+**2. Kiểm tra Backend Health Endpoint**
+
+Thực hiện lệnh sau ngay trên EC2 instance:
+
+```bash
+curl -i http://localhost:3000/api/health
+```
+
+Health endpoint cần trả về HTTP response thành công khi backend hoạt động bình thường và các thành phần phụ thuộc cần thiết đã sẵn sàng.
+
+**3. Kiểm tra Backend thông qua CloudFront**
+
+Backend được cấu hình làm origin của CloudFront distribution. Các yêu cầu API sử dụng behavior `/api/*` sẽ được chuyển tiếp đến EC2 backend.
+
+Health endpoint sau triển khai cũng có thể được truy cập thông qua:
+
+```text
+https://d33idfqhytfp33.cloudfront.net/api/health
+```
+
+Response thành công xác nhận yêu cầu có thể đi qua CloudFront distribution và đến backend.
+
+<img width="1917" height="316" alt="backend-health" src="https://github.com/user-attachments/assets/7c2ec69f-eb61-4b9d-b688-b8b5297f6650" />
+
+Sau khi hoàn thành các bước kiểm tra, backend P.M.B đã sẵn sàng tiếp nhận các yêu cầu từ ứng dụng. Các phần tiếp theo sẽ trình bày cách lưu trữ frontend trên Amazon S3 và cấu hình Amazon CloudFront để kết nối frontend với backend.
