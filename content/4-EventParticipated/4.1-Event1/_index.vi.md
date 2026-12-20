@@ -1,5 +1,5 @@
 ---
-title: "Event 1 - AI in Enterprise"
+title: "Event 1"
 date: 2026-11-25
 weight: 1
 chapter: false
