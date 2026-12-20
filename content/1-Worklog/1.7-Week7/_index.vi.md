@@ -1,59 +1,45 @@
 ---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### 1. Mục tiêu tuần 7
 
-### Mục tiêu tuần 7:
+- Tìm hiểu cách xây dựng Backend cho dự án P.M.B bằng Node.js.
+- Tìm hiểu vai trò của Express.js trong việc xây dựng REST API.
+- Tìm hiểu Socket.IO và nhu cầu giao tiếp thời gian thực trong game multiplayer.
+- Nghiên cứu MongoDB Atlas và cách tổ chức dữ liệu cho người chơi, phòng chơi và trạng thái trận đấu.
+- Phân tích cách Backend xử lý yêu cầu từ Client, quản lý dữ liệu và đồng bộ trạng thái giữa những người chơi.
+- Xác định mối liên hệ giữa Backend Node.js, Socket.IO và MongoDB Atlas trong kiến trúc hệ thống P.M.B.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### 2. Các công việc đã thực hiện trong tuần
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc đã thực hiện | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+|---|---|---|---|---|
+| Thứ Hai | - Tìm hiểu tổng quan về Node.js và vai trò của Node.js trong việc xây dựng Backend cho ứng dụng web.<br>- Nghiên cứu cấu trúc cơ bản của một Backend project và cách quản lý các module, package bằng npm.<br>- Liên hệ nhu cầu xử lý các yêu cầu từ Client trong dự án P.M.B. | 23/11/2026 | 23/11/2026 | [Node.js Documentation](https://nodejs.org/en/docs); [npm Documentation](https://docs.npmjs.com/) |
+| Thứ Ba | - Tìm hiểu Express.js và cách xây dựng REST API bằng Node.js.<br>- Nghiên cứu cách tổ chức các endpoint để xử lý những chức năng như đăng nhập, tạo phòng và tham gia phòng.<br>- Phân tích luồng trao đổi dữ liệu giữa Frontend và Backend thông qua HTTP request và response. | 24/11/2026 | 24/11/2026 | [Express.js Documentation](https://expressjs.com/) |
+| Thứ Tư | - Tìm hiểu Socket.IO và cơ chế giao tiếp hai chiều giữa Client và Server.<br>- Nghiên cứu cách sử dụng Events để trao đổi dữ liệu trong môi trường multiplayer.<br>- Phân tích nhu cầu đồng bộ thông tin người chơi, trạng thái phòng và tiến trình trận đấu trong P.M.B. | 25/11/2026 | 25/11/2026 | [Socket.IO Documentation](https://socket.io/docs/v4/) |
+| Thứ Năm | - Tìm hiểu MongoDB Atlas và mô hình lưu trữ dữ liệu dạng document.<br>- Nghiên cứu cách tổ chức dữ liệu liên quan đến người chơi, phòng chơi và kết quả trận đấu.<br>- Tìm hiểu cách Backend Node.js kết nối và trao đổi dữ liệu với MongoDB Atlas. | 26/11/2026 | 26/11/2026 | [MongoDB Atlas Documentation](https://www.mongodb.com/docs/atlas/); [MongoDB Node.js Driver](https://www.mongodb.com/docs/drivers/node/current/) |
+| Thứ Sáu | - Tổng hợp vai trò của Node.js, Express.js, Socket.IO và MongoDB Atlas trong hệ thống Backend.<br>- Phân tích luồng xử lý từ Client đến Backend và cơ sở dữ liệu.<br>- Làm rõ các thành phần Backend cần thiết để hỗ trợ quản lý phòng và giao tiếp thời gian thực trong P.M.B. | 27/11/2026 | 27/11/2026 | [Node.js Documentation](https://nodejs.org/en/docs); [Socket.IO Documentation](https://socket.io/docs/v4/); [MongoDB Atlas Documentation](https://www.mongodb.com/docs/atlas/) |
 
+### 3. Kết quả đạt được trong tuần 7
 
-### Kết quả đạt được tuần 7:
+- Hiểu được vai trò của Node.js trong việc xây dựng Backend cho ứng dụng web.
+- Nắm được cách Express.js hỗ trợ xây dựng REST API và xử lý các yêu cầu từ Client.
+- Hiểu được cơ chế giao tiếp hai chiều của Socket.IO và tầm quan trọng của việc đồng bộ dữ liệu trong game multiplayer.
+- Nắm được cách MongoDB Atlas tổ chức và lưu trữ dữ liệu theo mô hình document.
+- Xác định được các nhóm dữ liệu chính cần quản lý trong P.M.B, bao gồm thông tin người chơi, phòng chơi và trạng thái trận đấu.
+- Hiểu được mối liên hệ giữa Client, Backend Node.js, Socket.IO và MongoDB Atlas.
+- Có cơ sở để tiếp tục nghiên cứu và triển khai Backend cho dự án P.M.B trong các tuần tiếp theo.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. Tài liệu tham khảo
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+1. Node.js Documentation: https://nodejs.org/en/docs
+2. npm Documentation: https://docs.npmjs.com/
+3. Express.js Documentation: https://expressjs.com/
+4. Socket.IO Documentation: https://socket.io/docs/v4/
+5. MongoDB Atlas Documentation: https://www.mongodb.com/docs/atlas/
+6. MongoDB Node.js Driver: https://www.mongodb.com/docs/drivers/node/current/

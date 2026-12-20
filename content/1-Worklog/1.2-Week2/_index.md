@@ -1,57 +1,40 @@
 ---
 title: "Week 2 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### 1. Weekly Objectives
 
-### Week 2 Objectives:
+- Gain an overview of AWS Networking and understand its role in connecting AWS resources.
+- Learn the concept of Amazon Virtual Private Cloud (VPC), its purpose, and how private network environments are organized on AWS.
+- Understand Amazon Elastic Compute Cloud (EC2) and the role of virtual servers in deploying and operating applications.
+- Understand the relationship between Amazon VPC and Amazon EC2 when building AWS infrastructure.
+- Become familiar with AWS learning materials and tutorial videos to strengthen knowledge of AWS services.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### 2. Tasks Completed During the Week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks Completed | Start Date | End Date | Learning Resources |
+|---|---|---|---|---|
+| 2 (Monday) | - Learn about AWS Networking and the role of networking in AWS architecture.<br>- Explore how AWS resources communicate and connect through the networking infrastructure.<br>- Become familiar with basic concepts related to AWS networking. | 19/10/2026 | 19/10/2026 | [AWS Workshop – VPC](https://000003.awsfcaj.com/) |
+| 3 (Tuesday) | - Study the concept of Amazon VPC and its purpose in creating private network environments on AWS.<br>- Learn how VPC networks are organized and how VPC helps manage connectivity between AWS resources. | 20/10/2026 | 20/10/2026 | [AWS Workshop – VPC](https://000003.awsfcaj.com/) |
+| 4 (Wednesday) | - Learn about Amazon EC2 and the basic concepts of virtual servers.<br>- Understand how EC2 is used to deploy and operate applications on AWS.<br>- Explore the role of EC2 in a web application architecture. | 21/10/2026 | 21/10/2026 | [AWS Workshop – EC2](https://000022.awsfcaj.com/) |
+| 5 (Thursday) | - Explore the relationship between Amazon VPC and Amazon EC2.<br>- Learn how EC2 instances operate within a VPC network environment.<br>- Become familiar with the basic server deployment process on AWS through workshop materials. | 22/10/2026 | 22/10/2026 | [AWS Workshop – VPC](https://000003.awsfcaj.com/), [AWS Workshop – EC2](https://000022.awsfcaj.com/) |
+| 6 (Friday) | - Watch additional AWS tutorial videos to reinforce the knowledge gained during the week.<br>- Review the basic concepts of AWS Networking, VPC, and EC2.<br>- Summarize the roles of VPC and EC2 in building an application deployment environment on AWS. | 23/10/2026 | 23/10/2026 | [YouTube Tutorial](https://www.youtube.com/watch?v=BPuD1l2hEQ4&list=PLahN4TLWtox2a3vElknwzU_urND8hLn1i&index=26) |
 
+### 3. Weekly Results
 
-### Week 2 Achievements:
+- Gained an overview of AWS Networking and understood its role in connecting AWS resources.
+- Understood the basic concepts, purposes, and functions of Amazon VPC.
+- Learned the main functions of Amazon EC2 and how virtual servers are used to deploy and operate applications.
+- Understood the relationship between VPC and EC2 when building an AWS deployment environment.
+- Reinforced fundamental knowledge through AWS workshop materials and tutorial videos.
+- Established a basic foundation for further learning about AWS network architecture and resource deployment in the following weeks.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. AWS FCJ Workshop – VPC: https://000003.awsfcaj.com/
+2. AWS FCJ Workshop – EC2: https://000022.awsfcaj.com/
+3. AWS Tutorial Video – VPC and EC2: https://www.youtube.com/watch?v=BPuD1l2hEQ4&list=PLahN4TLWtox2a3vElknwzU_urND8hLn1i&index=26

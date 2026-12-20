@@ -1,57 +1,42 @@
 ---
 title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### 1. Weekly Objectives
 
-### Week 3 Objectives:
+- Learn the structure and main components of an Amazon VPC network.
+- Understand CIDR Blocks and how IP address ranges are allocated to Subnets.
+- Understand the roles and differences between Public and Private Subnets.
+- Learn about Internet Gateways and Route Tables in network connectivity and traffic routing.
+- Understand how networking components work together to establish an AWS network environment with Internet access.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### 2. Tasks Completed During the Week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks Performed | Start Date | End Date | Learning Resources |
+|---|---|---|---|---|
+| Monday | - Learn about the overall structure of an Amazon VPC network and its main components.<br>- Study CIDR Blocks and how IPv4 address ranges are defined in Amazon VPC. | 26/10/2026 | 26/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Tuesday | - Learn how network address ranges are divided into Subnets to organize AWS resources.<br>- Study Public and Private Subnets and understand the purposes and characteristics of each type. | 27/10/2026 | 27/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Wednesday | - Learn about Internet Gateways and their role in connecting a VPC to the Internet.<br>- Understand how an Internet Gateway is attached to a VPC to support Internet traffic. | 28/10/2026 | 28/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Thursday | - Learn about Route Tables and their role in network traffic routing.<br>- Understand how Route Tables are associated with Subnets and how an Internet Gateway is used as a route for Internet access. | 29/10/2026 | 29/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Friday | - Review the relationships between VPCs, CIDR Blocks, Subnets, Internet Gateways, and Route Tables.<br>- Summarize how these networking components work together to establish an AWS network environment with Internet access. | 30/10/2026 | 30/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/); [Amazon VPC Documentation](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
 
+### 3. Weekly Results
 
-### Week 3 Achievements:
+- Understood the basic structure and main components of Amazon VPC.
+- Learned how IP addresses are organized and how networks are divided using CIDR Blocks in Amazon VPC.
+- Learned to distinguish between Public and Private Subnets and understood their respective purposes.
+- Understood the role of Internet Gateways in connecting a VPC to the Internet.
+- Learned how Route Tables direct network traffic and are associated with Subnets.
+- Gained an understanding of how VPCs, Subnets, Internet Gateways, and Route Tables work together when setting up AWS network infrastructure.
+- Built foundational knowledge for further learning about Security Groups and network security mechanisms.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. AWS FCJ Workshop – VPC: [https://000003.awsfcaj.com/](https://000003.awsfcaj.com/)
+2. Amazon VPC Documentation: [https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+3. Internet Gateway Documentation: [https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html)
+4. Route Tables Documentation: [https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html)

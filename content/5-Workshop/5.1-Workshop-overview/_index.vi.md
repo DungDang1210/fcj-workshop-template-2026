@@ -1,19 +1,40 @@
 ---
-title : "Giới thiệu"
-date : 2024-01-01 
-weight : 1
-chapter : false
-pre : " <b> 5.1. </b> "
+title: "Giới thiệu"
+date: 2024-01-01
+weight: 1
+chapter: false
+pre: " <b> 5.1. </b> "
 ---
 
-#### Giới thiệu về VPC Endpoint
+#### Tổng quan về Workshop
 
-+ Điểm cuối VPC (endpoint) là thiết bị ảo. Chúng là các thành phần VPC có thể mở rộng theo chiều ngang, dự phòng và có tính sẵn sàng cao. Chúng cho phép giao tiếp giữa tài nguyên điện toán của bạn và dịch vụ AWS mà không gây ra rủi ro về tính sẵn sàng.
-+ Tài nguyên điện toán đang chạy trong VPC có thể truy cập Amazon S3 bằng cách sử dụng điểm cuối Gateway. Interface Endpoint  PrivateLink có thể được sử dụng bởi tài nguyên chạy trong VPC hoặc tại TTDL.
+Workshop này giới thiệu quá trình triển khai thực tế trò chơi nhiều người chơi **Pass Me Bro (P.M.B)** trên nền tảng Amazon Web Services (AWS).
 
-#### Tổng quan về workshop
-Trong workshop này, bạn sẽ sử dụng hai VPC.
-+ **"VPC Cloud"** dành cho các tài nguyên cloud như Gateway endpoint và EC2 instance để kiểm tra.
-+ **"VPC On-Prem"** mô phỏng môi trường truyền thống như nhà máy hoặc trung tâm dữ liệu của công ty. Một EC2 Instance chạy phần mềm StrongSwan VPN đã được triển khai trong "VPC On-prem" và được cấu hình tự động để thiết lập đường hầm VPN Site-to-Site với AWS Transit Gateway. VPN này mô phỏng kết nối từ một vị trí tại TTDL (on-prem) với AWS cloud. Để giảm thiểu chi phí, chỉ một phiên bản VPN được cung cấp để hỗ trợ workshop này. Khi lập kế hoạch kết nối VPN cho production workloads của bạn, AWS khuyên bạn nên sử dụng nhiều thiết bị VPN để có tính sẵn sàng cao.
+Dự án sử dụng kết hợp các dịch vụ AWS để lưu trữ frontend, vận hành backend, phân phối nội dung ứng dụng và giám sát hoạt động của hệ thống. Kiến trúc triển khai được thiết kế nhằm hỗ trợ chức năng multiplayer theo thời gian thực của P.M.B, đồng thời giữ cho hệ thống đơn giản và phù hợp với phạm vi MVP.
 
-![overview](/images/5-Workshop/5.1-Workshop-overview/diagram1.png)
+Các dịch vụ AWS chính được sử dụng trong Workshop bao gồm:
+
+- **Amazon S3** – Lưu trữ các tệp của ứng dụng frontend.
+- **Amazon CloudFront** – Phân phối nội dung frontend và định tuyến các yêu cầu API, Socket.IO đến backend.
+- **Amazon EC2** – Vận hành ứng dụng backend Node.js.
+- **AWS Identity and Access Management (IAM)** – Quản lý quyền truy cập đối với các tài nguyên AWS.
+- **AWS Systems Manager** – Cung cấp phương thức truy cập an toàn đến EC2 thông qua Session Manager.
+- **Amazon CloudWatch** – Giám sát các chỉ số EC2 và thu thập nhật ký hoạt động của backend.
+
+Ngoài ra, ứng dụng sử dụng **MongoDB Atlas** làm dịch vụ cơ sở dữ liệu bên ngoài AWS.
+
+#### Tổng quan kiến trúc AWS
+
+Hệ thống P.M.B được triển khai tại AWS Region `ap-southeast-1` (Singapore).
+
+Ứng dụng frontend được build và tải lên Amazon S3. Amazon CloudFront sử dụng bucket này làm origin để phân phối nội dung ứng dụng đến người dùng.
+
+Đối với giao tiếp với backend, CloudFront chuyển tiếp các yêu cầu có đường dẫn `/api/*` và `/socket.io/*` đến backend origin chạy trên Amazon EC2. EC2 vận hành ứng dụng Node.js và kết nối với MongoDB Atlas để quản lý dữ liệu ứng dụng cũng như các phiên chơi multiplayer.
+
+AWS Systems Manager Session Manager được sử dụng để truy cập EC2 mà không cần mở kết nối SSH trực tiếp. IAM quản lý các quyền cần thiết cho EC2 và những dịch vụ AWS liên quan.
+
+Amazon CloudWatch giám sát các chỉ số hiệu năng của EC2 và thu thập nhật ký backend thông qua CloudWatch Agent.
+
+Sơ đồ dưới đây minh họa kiến trúc triển khai AWS của dự án P.M.B:
+
+![Kiến trúc AWS của P.M.B](/images/5-Workshop/5.1-Workshop-overview/architecture.png)

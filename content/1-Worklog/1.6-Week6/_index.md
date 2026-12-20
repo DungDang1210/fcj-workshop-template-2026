@@ -1,57 +1,43 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-16
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### 1. Weekly Objectives
 
-### Week 6 Objectives:
+- Learn about AWS Systems Manager and its role in managing AWS resources.
+- Understand the Session Manager feature for remotely accessing and managing EC2 instances.
+- Learn how IAM Roles grant EC2 instances the permissions required to communicate with Systems Manager.
+- Understand the role of the SSM Agent and the requirements for registering an EC2 instance as a managed node.
+- Explore how Session Manager provides server access without requiring direct inbound SSH access.
+- Understand basic operations for checking server status and managing a Backend application on EC2 through a remote session.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### 2. Tasks Completed During the Week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks Performed | Start Date | End Date | Learning Resources |
+|---|---|---|---|---|
+| Monday | - Learn about AWS Systems Manager and its resource management capabilities.<br>- Understand how Systems Manager supports remote management of EC2 instances.<br>- Explore the benefits of centralized server management through AWS services. | 16/11/2026 | 16/11/2026 | [AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html) |
+| Tuesday | - Learn about Session Manager and how it provides access to EC2 instances.<br>- Explore the differences between Session Manager and traditional server access through SSH.<br>- Understand the security benefits of avoiding direct inbound SSH access. | 17/11/2026 | 17/11/2026 | [AWS Systems Manager – Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) |
+| Wednesday | - Learn about IAM Roles and the permissions required for EC2 instances to use Systems Manager.<br>- Understand the purpose of the `AmazonSSMManagedInstanceCore` policy.<br>- Explore the relationship between IAM Roles, EC2 Instance Profiles, and the SSM Agent. | 18/11/2026 | 18/11/2026 | [Systems Manager – IAM Permissions](https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-instance-permissions.html) |
+| Thursday | - Learn about the SSM Agent and how it enables communication between EC2 instances and Systems Manager.<br>- Explore the connectivity requirements for managing EC2 instances through Systems Manager.<br>- Learn how to check the Managed Node status in the AWS Console. | 19/11/2026 | 19/11/2026 | [SSM Agent](https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent.html) |
+| Friday | - Review the process of accessing EC2 instances through Session Manager.<br>- Explore basic server management operations using a Session Manager session.<br>- Relate the use of Systems Manager to EC2 management and Node.js Backend operations in the P.M.B project. | 20/11/2026 | 20/11/2026 | [AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html); [Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) |
 
+### 3. Weekly Results
 
-### Week 6 Achievements:
+- Understood the role of AWS Systems Manager in managing and operating AWS resources.
+- Learned about Session Manager and how it provides remote access to EC2 instances.
+- Understood the security benefits of managing EC2 instances without requiring direct inbound SSH access.
+- Learned how IAM Roles and the `AmazonSSMManagedInstanceCore` policy provide EC2 instances with the permissions required to use Systems Manager.
+- Understood the function of the SSM Agent and the basic requirements for registering an EC2 instance as a Managed Node.
+- Gained an understanding of the overall process for accessing and managing EC2 instances through Session Manager.
+- Built a foundation for applying Systems Manager to server management and Backend operations in the P.M.B project.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. AWS Systems Manager – User Guide: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html
+2. AWS Systems Manager – Session Manager: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+3. Systems Manager – Setting Up Instance Permissions: https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-instance-permissions.html
+4. AWS Systems Manager – SSM Agent: https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent.html

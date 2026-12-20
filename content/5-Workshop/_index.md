@@ -5,27 +5,22 @@ weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-# Secure Hybrid Access to S3 using VPC Endpoints
 
 #### Overview
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+This workshop presents the practical implementation of the **Pass Me Bro (P.M.B)** multiplayer game using Amazon Web Services (AWS).
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+The workshop covers the deployment of the frontend application on **Amazon S3**, the backend application on **Amazon EC2**, and the configuration of **Amazon CloudFront** to deliver frontend content and route backend requests. It also introduces **AWS Systems Manager** for secure instance access, **AWS Identity and Access Management (IAM)** for access control, and **Amazon CloudWatch** for monitoring and backend log collection.
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+The workshop follows the actual P.M.B deployment architecture in the `ap-southeast-1` (Singapore) Region.
 
 #### Content
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+1. [Introduction](5.1-Introduction/)
+2. [Environment and Resource Preparation](5.2-Environment-and-Resource-Preparation/)
+3. [Deploy Backend on Amazon EC2](5.3-Deploy-Backend-EC2/)
+4. [Host Frontend on Amazon S3](5.4-Host-Frontend-S3/)
+5. [Configure Amazon CloudFront](5.5-Configure-CloudFront/)
+6. [Configure Amazon CloudWatch Monitoring](5.6-Configure-CloudWatch/)
+7. [System Integration and Testing](5.7-System-Integration-and-Testing/)
+8. [Cleanup and Cost Management](5.8-Cleanup-and-Cost-Management/)

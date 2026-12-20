@@ -1,57 +1,46 @@
 ---
 title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-12-07
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### 1. Weekly Objectives
 
-### Week 9 Objectives:
+- Learn about Amazon CloudFront and its role in distributing Frontend content.
+- Study how to create a CloudFront Distribution and configure its Origins.
+- Understand how CloudFront connects to Amazon S3 through Origin Access Control (OAC).
+- Explore Cache Behaviors and how requests are routed to different Origins.
+- Analyze how CloudFront distributes Frontend content from S3 and forwards API and Socket.IO requests to the Backend hosted on EC2.
+- Understand security, HTTPS, and caching configurations suitable for the P.M.B system.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### 2. Tasks Completed During the Week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks Performed | Start Date | End Date | Learning Resources |
+|---|---|---|---|---|
+| Monday | - Learn about Amazon CloudFront and the Content Delivery Network (CDN) model.<br>- Study the role of Edge Locations in distributing content to users.<br>- Analyze the benefits of combining CloudFront with Amazon S3 to distribute the P.M.B Frontend. | 07/12/2026 | 07/12/2026 | [Amazon CloudFront Documentation](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) |
+| Tuesday | - Learn about CloudFront Distribution structures and the concept of Origins.<br>- Study how to configure Amazon S3 as an Origin for distributing Frontend files.<br>- Explore Origin Access Control (OAC) to restrict direct access to a private S3 Bucket. | 08/12/2026 | 08/12/2026 | [CloudFront Origins](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistS3AndCustomOrigins.html); [Origin Access Control](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
+| Wednesday | - Learn about Cache Behaviors and how CloudFront selects Origins based on URL Path Patterns.<br>- Study how the Default Behavior distributes Frontend content from S3.<br>- Analyze how separate Behaviors can be configured for API and Socket.IO paths to forward requests to the Backend on EC2. | 09/12/2026 | 09/12/2026 | [Cache Behavior Settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html) |
+| Thursday | - Learn how to configure HTTPS and security policies when distributing content through CloudFront.<br>- Study Cache Policies and Origin Request Policies.<br>- Analyze why caching should be disabled or restricted for API requests and Socket.IO connections to ensure dynamic data is handled appropriately. | 10/12/2026 | 10/12/2026 | [CloudFront Security](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html); [Cache Policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html) |
+| Friday | - Summarize the content distribution architecture of P.M.B using CloudFront.<br>- Review the relationships between CloudFront, S3, and the EC2 Backend.<br>- Check Frontend and static asset access paths through CloudFront.<br>- Review the configurations required for Frontend distribution and Backend request forwarding. | 11/12/2026 | 11/12/2026 | [Amazon CloudFront Documentation](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html); Internal P.M.B Project Documentation (Confidential). |
 
+### 3. Weekly Results
 
-### Week 9 Achievements:
+- Understood the role of Amazon CloudFront in distributing content through a CDN.
+- Learned the basic components of a CloudFront Distribution, including Origins and Cache Behaviors.
+- Understood how CloudFront accesses a private S3 Bucket through Origin Access Control (OAC).
+- Analyzed how the Default Behavior distributes Frontend content and how separate Path Patterns route requests to the Backend.
+- Understood how `/api/*` and `/socket.io/*` paths are organized in the P.M.B system.
+- Learned the roles of Cache Policies and Origin Request Policies in controlling caching and request forwarding.
+- Identified CloudFront as the common access point for distributing Frontend content and forwarding requests to the Backend in the P.M.B MVP architecture.
+- Established a foundation for integration testing between the Frontend, CloudFront, and the EC2 Backend.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. Amazon CloudFront Developer Guide: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+2. CloudFront Origins: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistS3AndCustomOrigins.html
+3. Origin Access Control: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html
+4. Cache Behavior Settings: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html
+5. Controlling the Cache Key: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html
+6. Internal P.M.B Project Documentation (Confidential).

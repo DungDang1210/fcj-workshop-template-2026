@@ -1,57 +1,48 @@
 ---
 title: "Week 1 Worklog"
-date: 2024-01-01
+date: 2026-10-14
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### 1. Weekly Objectives
 
-### Week 1 Objectives:
+- Get to know the FCAJ team members and become familiar with the program rules.
+- Understand the AWS FCJ Workforce program, including its objectives and training direction.
+- Create an AWS account and learn about the AWS Credits program.
+- Explore five notable AWS tools through the program activities to qualify for an opportunity to receive an additional $100 in AWS Credits.
+- Learn how to manage and monitor AWS costs using AWS Budgets.
+- Study and practice AWS Identity and Access Management (IAM) to manage users and access permissions in an AWS account.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### 2. Tasks Completed During the Week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks Completed | Start Date | End Date | References |
+|---|---|---|---|---|
+| 4 (Wednesday) | - Create an AWS account for learning and practical exercises.<br>- Learn about the AWS Credits program, including the initial $100 credit and the requirements for completing five tasks to qualify for an opportunity to receive an additional $100 in Credits.<br>- Explore five notable AWS tools through the program activities.<br>- Learn about the FCJ Workforce program and its training direction.<br>- Read the AWS usage rules and get to know the team members. | 14/10/2026 | 14/10/2026 | [AWS Credits](https://000001.awsfcaj.com/)<br>[FCJ Workforce](https://cloudjourney.awsfcaj.com/vi/8-fcjworkforce/) |
+| 5 (Thursday) | - Learn about AWS Budgets and its role in managing AWS costs.<br>- Read the learning materials and try practical exercises with four types of Budget.<br>- Learn how to monitor budgets, set spending limits, and control costs when using AWS services. | 15/10/2026 | 15/10/2026 | [AWS Budgets](https://000007.awsfcaj.com/) |
+| 6 (Friday) | - Study AWS Identity and Access Management (IAM).<br>- Learn how to manage users, user groups, and access permissions in an AWS account.<br>- Follow the FCAJ IAM tutorial and practice basic access management operations. | 16/10/2026 | 16/10/2026 | [IAM](https://000002.awsfcaj.com/) |
 
+### 3. Weekly Results
 
-### Week 1 Achievements:
+- Successfully created an AWS account and received the initial $100 in AWS Credits.
+- Understood the requirements for completing five tasks exploring AWS tools to qualify for an opportunity to receive an additional $100 in Credits.
+- Gained an overview of the FCJ Workforce program, including its objectives and training direction.
+- Became familiar with the AWS usage rules and the other team members.
+- Understood the role of AWS Budgets in monitoring budgets and controlling AWS costs.
+- Studied and tried practical exercises with four types of Budget.
+- Understood the role of IAM in managing users and controlling access to AWS resources.
+- Gained initial hands-on experience with access management operations and recognized the importance of AWS account security and preventing unauthorized access.
+- Understood what AWS is and became familiar with its basic service categories:
+  - Compute
+  - Storage
+  - Networking
+  - Database
+  - Other AWS service categories
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Computed
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. AWS FCJ – AWS Credits: https://000001.awsfcaj.com/
+2. AWS FCJ – FCJ Workforce Program: https://cloudjourney.awsfcaj.com/vi/8-fcjworkforce/
+3. AWS FCJ – AWS Budgets: https://000007.awsfcaj.com/
+4. AWS FCJ – IAM: https://000002.awsfcaj.com/

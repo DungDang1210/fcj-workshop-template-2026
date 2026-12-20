@@ -1,57 +1,45 @@
 ---
 title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### 1. Weekly Objectives
 
-### Week 7 Objectives:
+- Learn how to develop the Backend for the P.M.B project using Node.js.
+- Understand the role of Express.js in building REST APIs.
+- Explore Socket.IO and its role in real-time communication for multiplayer games.
+- Study MongoDB Atlas and how to organize data related to players, rooms, and match states.
+- Analyze how the Backend processes Client requests, manages data, and synchronizes states among players.
+- Understand the relationship between Node.js Backend, Socket.IO, and MongoDB Atlas in the P.M.B system architecture.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### 2. Tasks Completed During the Week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks Performed | Start Date | End Date | Learning Resources |
+|---|---|---|---|---|
+| Monday | - Learn about Node.js and its role in developing the Backend of web applications.<br>- Study the basic structure of a Backend project and package management using npm.<br>- Relate Backend request handling requirements to the P.M.B project. | 23/11/2026 | 23/11/2026 | [Node.js Documentation](https://nodejs.org/en/docs); [npm Documentation](https://docs.npmjs.com/) |
+| Tuesday | - Learn about Express.js and how to build REST APIs with Node.js.<br>- Study how to organize API endpoints for features such as login, room creation, and room joining.<br>- Analyze data exchange between the Frontend and Backend through HTTP requests and responses. | 24/11/2026 | 24/11/2026 | [Express.js Documentation](https://expressjs.com/) |
+| Wednesday | - Learn about Socket.IO and its bidirectional communication mechanism between Client and Server.<br>- Study how events are used to exchange data in multiplayer environments.<br>- Analyze the synchronization requirements for player information, room states, and match progress in P.M.B. | 25/11/2026 | 25/11/2026 | [Socket.IO Documentation](https://socket.io/docs/v4/) |
+| Thursday | - Learn about MongoDB Atlas and its document-based data storage model.<br>- Study how to organize data related to players, rooms, and match results.<br>- Explore how a Node.js Backend connects to and exchanges data with MongoDB Atlas. | 26/11/2026 | 26/11/2026 | [MongoDB Atlas Documentation](https://www.mongodb.com/docs/atlas/); [MongoDB Node.js Driver](https://www.mongodb.com/docs/drivers/node/current/) |
+| Friday | - Summarize the roles of Node.js, Express.js, Socket.IO, and MongoDB Atlas in the Backend system.<br>- Analyze the data flow from the Client to the Backend and database.<br>- Identify the Backend components required to support room management and real-time communication in P.M.B. | 27/11/2026 | 27/11/2026 | [Node.js Documentation](https://nodejs.org/en/docs); [Socket.IO Documentation](https://socket.io/docs/v4/); [MongoDB Atlas Documentation](https://www.mongodb.com/docs/atlas/) |
 
+### 3. Weekly Results
 
-### Week 7 Achievements:
+- Understood the role of Node.js in developing the Backend of web applications.
+- Learned how Express.js supports REST API development and Client request handling.
+- Understood Socket.IO's bidirectional communication mechanism and the importance of data synchronization in multiplayer games.
+- Learned how MongoDB Atlas organizes and stores data using a document-based model.
+- Identified the main data groups that need to be managed in P.M.B, including player information, room details, and match states.
+- Understood the relationship between the Client, Node.js Backend, Socket.IO, and MongoDB Atlas.
+- Established a foundation for further Backend research and development in the following weeks.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. Node.js Documentation: https://nodejs.org/en/docs
+2. npm Documentation: https://docs.npmjs.com/
+3. Express.js Documentation: https://expressjs.com/
+4. Socket.IO Documentation: https://socket.io/docs/v4/
+5. MongoDB Atlas Documentation: https://www.mongodb.com/docs/atlas/
+6. MongoDB Node.js Driver: https://www.mongodb.com/docs/drivers/node/current/

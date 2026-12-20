@@ -1,242 +1,229 @@
 ---
-title : "Prerequiste"
-date : 2024-01-01 
-weight : 2 
-chapter : false
-pre : " <b> 5.2. </b> "
+title: "Environment and Resource Preparation"
+date: 2024-01-01
+weight: 2
+chapter: false
+pre: " <b> 5.2. </b> "
 ---
 
-#### IAM permissions
-Add the following IAM permission policy to your user account to deploy and cleanup this workshop.
-```
+#### AWS Environment Overview
+
+Before deploying the P.M.B application, the AWS environment and required resources must be prepared and verified.
+
+The project uses **Asia Pacific (Singapore) Region (`ap-southeast-1`)**. The following AWS resources are used to host and operate the application:
+
+| **AWS Resource** | **Name / Configuration** | **Purpose** |
+| :--- | :--- | :--- |
+| Amazon EC2 | `PMB-Backend-Server` | Runs the Node.js and Socket.IO backend. |
+| Amazon S3 | `pmb-frontend-2026-454069074835` | Stores the frontend application files. |
+| Amazon CloudFront | `E34HULIZ21T6DG` | Distributes frontend content and routes API and Socket.IO requests to the backend. |
+| IAM Role | `PMB-EC2-Role` | Provides the EC2 instance with permissions to access required AWS services. |
+| Security Group | `PMB-EC2-SG` | Controls inbound and outbound network traffic for the EC2 instance. |
+| Amazon CloudWatch | `/pmb/backend` | Stores backend application logs and provides monitoring data. |
+| MongoDB Atlas | External database service | Stores application and multiplayer data. |
+
+The AWS resources have already been provisioned for the P.M.B project. Therefore, this section focuses on verifying the existing environment rather than creating duplicate resources.
+
+![AWS Region Singapore](/images/5-Workshop/5.2-Prerequisite/region.png)
+
+#### Account & Tools
+
+| **Requirement** | **Detail** |
+| :--- | :--- |
+| AWS Account | Personal AWS account, deployment region: `ap-southeast-1` (Singapore). |
+| AWS CLI | Version 2, configured with an AWS identity that has the appropriate permissions for the P.M.B deployment environment. |
+| AWS Management Console | Used to configure and manage EC2, S3, CloudFront, IAM, Systems Manager, and CloudWatch. |
+| Node.js | v22.23.5, used to run the Express and Socket.IO backend on the EC2 instance. |
+| npm | Used to install Node.js dependencies and build the frontend application. |
+| Git / GitHub | Used to manage and retrieve the P.M.B source code from the project repository. |
+| AWS Systems Manager | Session Manager is used to access the EC2 backend instance without requiring SSH access. |
+| MongoDB Atlas | External database service used by the backend to store application and multiplayer data. |
+| Web Browser | Used to access and test the deployed P.M.B application. |
+
+#### Required IAM Permissions
+
+The IAM identity used for deployment must have sufficient permissions to inspect and manage the AWS resources required by the P.M.B infrastructure.
+
+The following policy is an example of a deployment policy tailored to the services used by P.M.B. It covers common operations such as inspecting EC2 resources, uploading frontend files to S3, creating CloudFront invalidations, accessing the backend through Systems Manager, and viewing CloudWatch logs.
+
+Attach this policy, or an equivalent policy with appropriately scoped permissions, to the IAM identity used for deployment after reviewing the required operations.
+
+```json
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": [
-                "cloudformation:*",
-                "cloudwatch:*",
-                "ec2:AcceptTransitGatewayPeeringAttachment",
-                "ec2:AcceptTransitGatewayVpcAttachment",
-                "ec2:AllocateAddress",
-                "ec2:AssociateAddress",
-                "ec2:AssociateIamInstanceProfile",
-                "ec2:AssociateRouteTable",
-                "ec2:AssociateSubnetCidrBlock",
-                "ec2:AssociateTransitGatewayRouteTable",
-                "ec2:AssociateVpcCidrBlock",
-                "ec2:AttachInternetGateway",
-                "ec2:AttachNetworkInterface",
-                "ec2:AttachVolume",
-                "ec2:AttachVpnGateway",
-                "ec2:AuthorizeSecurityGroupEgress",
-                "ec2:AuthorizeSecurityGroupIngress",
-                "ec2:CreateClientVpnEndpoint",
-                "ec2:CreateClientVpnRoute",
-                "ec2:CreateCustomerGateway",
-                "ec2:CreateDhcpOptions",
-                "ec2:CreateFlowLogs",
-                "ec2:CreateInternetGateway",
-                "ec2:CreateLaunchTemplate",
-                "ec2:CreateNetworkAcl",
-                "ec2:CreateNetworkInterface",
-                "ec2:CreateNetworkInterfacePermission",
-                "ec2:CreateRoute",
-                "ec2:CreateRouteTable",
-                "ec2:CreateSecurityGroup",
-                "ec2:CreateSubnet",
-                "ec2:CreateSubnetCidrReservation",
-                "ec2:CreateTags",
-                "ec2:CreateTransitGateway",
-                "ec2:CreateTransitGatewayPeeringAttachment",
-                "ec2:CreateTransitGatewayPrefixListReference",
-                "ec2:CreateTransitGatewayRoute",
-                "ec2:CreateTransitGatewayRouteTable",
-                "ec2:CreateTransitGatewayVpcAttachment",
-                "ec2:CreateVpc",
-                "ec2:CreateVpcEndpoint",
-                "ec2:CreateVpcEndpointConnectionNotification",
-                "ec2:CreateVpcEndpointServiceConfiguration",
-                "ec2:CreateVpnConnection",
-                "ec2:CreateVpnConnectionRoute",
-                "ec2:CreateVpnGateway",
-                "ec2:DeleteCustomerGateway",
-                "ec2:DeleteFlowLogs",
-                "ec2:DeleteInternetGateway",
-                "ec2:DeleteNetworkInterface",
-                "ec2:DeleteNetworkInterfacePermission",
-                "ec2:DeleteRoute",
-                "ec2:DeleteRouteTable",
-                "ec2:DeleteSecurityGroup",
-                "ec2:DeleteSubnet",
-                "ec2:DeleteSubnetCidrReservation",
-                "ec2:DeleteTags",
-                "ec2:DeleteTransitGateway",
-                "ec2:DeleteTransitGatewayPeeringAttachment",
-                "ec2:DeleteTransitGatewayPrefixListReference",
-                "ec2:DeleteTransitGatewayRoute",
-                "ec2:DeleteTransitGatewayRouteTable",
-                "ec2:DeleteTransitGatewayVpcAttachment",
-                "ec2:DeleteVpc",
-                "ec2:DeleteVpcEndpoints",
-                "ec2:DeleteVpcEndpointServiceConfigurations",
-                "ec2:DeleteVpnConnection",
-                "ec2:DeleteVpnConnectionRoute",
-                "ec2:Describe*",
-                "ec2:DetachInternetGateway",
-                "ec2:DisassociateAddress",
-                "ec2:DisassociateRouteTable",
-                "ec2:GetLaunchTemplateData",
-                "ec2:GetTransitGatewayAttachmentPropagations",
-                "ec2:ModifyInstanceAttribute",
-                "ec2:ModifySecurityGroupRules",
-                "ec2:ModifyTransitGatewayVpcAttachment",
-                "ec2:ModifyVpcAttribute",
-                "ec2:ModifyVpcEndpoint",
-                "ec2:ReleaseAddress",
-                "ec2:ReplaceRoute",
-                "ec2:RevokeSecurityGroupEgress",
-                "ec2:RevokeSecurityGroupIngress",
-                "ec2:RunInstances",
-                "ec2:StartInstances",
-                "ec2:StopInstances",
-                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
-                "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
-                "iam:AddRoleToInstanceProfile",
-                "iam:AttachRolePolicy",
-                "iam:CreateInstanceProfile",
-                "iam:CreatePolicy",
-                "iam:CreateRole",
-                "iam:DeleteInstanceProfile",
-                "iam:DeletePolicy",
-                "iam:DeleteRole",
-                "iam:DeleteRolePolicy",
-                "iam:DetachRolePolicy",
-                "iam:GetInstanceProfile",
-                "iam:GetPolicy",
-                "iam:GetRole",
-                "iam:GetRolePolicy",
-                "iam:ListPolicyVersions",
-                "iam:ListRoles",
-                "iam:PassRole",
-                "iam:PutRolePolicy",
-                "iam:RemoveRoleFromInstanceProfile",
-                "lambda:CreateFunction",
-                "lambda:DeleteFunction",
-                "lambda:DeleteLayerVersion",
-                "lambda:GetFunction",
-                "lambda:GetLayerVersion",
-                "lambda:InvokeFunction",
-                "lambda:PublishLayerVersion",
-                "logs:CreateLogGroup",
-                "logs:DeleteLogGroup",
-                "logs:DescribeLogGroups",
-                "logs:PutRetentionPolicy",
-                "route53:ChangeTagsForResource",
-                "route53:CreateHealthCheck",
-                "route53:CreateHostedZone",
-                "route53:CreateTrafficPolicy",
-                "route53:DeleteHostedZone",
-                "route53:DisassociateVPCFromHostedZone",
-                "route53:GetHostedZone",
-                "route53:ListHostedZones",
-                "route53domains:ListDomains",
-                "route53domains:ListOperations",
-                "route53domains:ListTagsForDomain",
-                "route53resolver:AssociateResolverEndpointIpAddress",
-                "route53resolver:AssociateResolverRule",
-                "route53resolver:CreateResolverEndpoint",
-                "route53resolver:CreateResolverRule",
-                "route53resolver:DeleteResolverEndpoint",
-                "route53resolver:DeleteResolverRule",
-                "route53resolver:DisassociateResolverEndpointIpAddress",
-                "route53resolver:DisassociateResolverRule",
-                "route53resolver:GetResolverEndpoint",
-                "route53resolver:GetResolverRule",
-                "route53resolver:ListResolverEndpointIpAddresses",
-                "route53resolver:ListResolverEndpoints",
-                "route53resolver:ListResolverRuleAssociations",
-                "route53resolver:ListResolverRules",
-                "route53resolver:ListTagsForResource",
-                "route53resolver:UpdateResolverEndpoint",
-                "route53resolver:UpdateResolverRule",
-                "s3:AbortMultipartUpload",
-                "s3:CreateBucket",
-                "s3:DeleteBucket",
-                "s3:DeleteObject",
-                "s3:GetAccountPublicAccessBlock",
-                "s3:GetBucketAcl",
-                "s3:GetBucketOwnershipControls",
-                "s3:GetBucketPolicy",
-                "s3:GetBucketPolicyStatus",
-                "s3:GetBucketPublicAccessBlock",
-                "s3:GetObject",
-                "s3:GetObjectVersion",
-                "s3:GetBucketVersioning",
-                "s3:ListAccessPoints",
-                "s3:ListAccessPointsForObjectLambda",
-                "s3:ListAllMyBuckets",
-                "s3:ListBucket",
-                "s3:ListBucketMultipartUploads",
-                "s3:ListBucketVersions",
-                "s3:ListJobs",
-                "s3:ListMultipartUploadParts",
-                "s3:ListMultiRegionAccessPoints",
-                "s3:ListStorageLensConfigurations",
-                "s3:PutAccountPublicAccessBlock",
-                "s3:PutBucketAcl",
-                "s3:PutBucketPolicy",
-                "s3:PutBucketPublicAccessBlock",
-                "s3:PutObject",
-                "secretsmanager:CreateSecret",
-                "secretsmanager:DeleteSecret",
-                "secretsmanager:DescribeSecret",
-                "secretsmanager:GetSecretValue",
-                "secretsmanager:ListSecrets",
-                "secretsmanager:ListSecretVersionIds",
-                "secretsmanager:PutResourcePolicy",
-                "secretsmanager:TagResource",
-                "secretsmanager:UpdateSecret",
-                "sns:ListTopics",
-                "ssm:DescribeInstanceProperties",
-                "ssm:DescribeSessions",
-                "ssm:GetConnectionStatus",
-                "ssm:GetParameters",
-                "ssm:ListAssociations",
-                "ssm:ResumeSession",
-                "ssm:StartSession",
-                "ssm:TerminateSession"
-            ],
-            "Resource": "*"
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EC2Management",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:StartInstances",
+        "ec2:StopInstances",
+        "ec2:RebootInstances"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "FrontendS3Deployment",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::pmb-frontend-2026-454069074835"
+    },
+    {
+      "Sid": "FrontendS3ObjectManagement",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:DeleteObject",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": "arn:aws:s3:::pmb-frontend-2026-454069074835/*"
+    },
+    {
+      "Sid": "CloudFrontManagement",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:ListDistributions",
+        "cloudfront:GetDistribution",
+        "cloudfront:GetDistributionConfig",
+        "cloudfront:CreateInvalidation",
+        "cloudfront:GetInvalidation"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IAMRoleInspection",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRolePolicies",
+        "iam:GetRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::*:role/PMB-EC2-Role"
+    },
+    {
+      "Sid": "SystemsManagerSessionAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:StartSession",
+        "ssm:ResumeSession",
+        "ssm:TerminateSession",
+        "ssm:DescribeSessions",
+        "ssm:DescribeInstanceInformation",
+        "ssm:GetConnectionStatus"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudWatchLogAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-southeast-1:*:log-group:/pmb/backend:*"
+    },
+    {
+      "Sid": "CloudWatchMetricsAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:ListMetrics",
+        "cloudwatch:GetMetricData",
+        "cloudwatch:GetMetricStatistics"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "VerifyAWSIdentity",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*"
+    }
+  ]
 }
-
 ```
 
-#### Provision resources using CloudFormation
+**Note:** This policy is a project-specific reference and may require adjustments depending on the actual deployment workflow. Some AWS operations, including resource discovery and Systems Manager session operations, require wildcard resource permissions or additional resource-specific permissions. The policy should be tested and narrowed wherever supported. It does not grant permission to create or modify IAM roles.
 
-In this lab, we will use **N.Virginia region (us-east-1)**.
+**EC2 Instance IAM Role**
 
-To prepare the workshop environment, deploy this **CloudFormation Template** (click link): [PrivateLinkWorkshop ](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.us-east-1.amazonaws.com/reinvent-endpoints-builders-session/Nested.yaml&stackName=PLCloudSetup). Accept all of the defaults when deploying the template. 
+In addition to the deployment identity, the P.M.B backend instance uses a separate IAM Role named `PMB-EC2-Role`. This role provides permissions required by the running application and its monitoring environment.
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack1.png)
+The role has the following attached policies:
 
-+ Tick 2 acknowledgement boxes
-+ Choose **Create stack**
+| **Policy** | **Purpose** |
+| :--- | :--- |
+| `AmazonSSMManagedInstanceCore` | Allows the EC2 instance to communicate with AWS Systems Manager and support Session Manager access. |
+| `CloudWatchAgentServerPolicy` | Allows CloudWatch Agent to publish monitoring data and application logs to Amazon CloudWatch. |
+| `PMB-Frontend-S3-Upload` | Provides the S3 permissions required by the configured frontend deployment workflow. |
+| `PMB-Read-Backend-Logs` | Provides read access to the designated P.M.B backend log stream. |
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack2.png)
+The role is attached to the `PMB-Backend-Server` instance. Its permissions are separate from the permissions assigned to the IAM identity used by the developer.
 
-The **ClouddFormation** deployment requires about 15 minutes to complete.
+![PMB EC2 IAM Role](/images/5-Workshop/5.2-Prerequisite/iam-role.png)
 
-![complete](/images/5-Workshop/5.2-Prerequisite/complete.png)
+#### Local Development Setup (Optional)
 
-+ **2 VPCs** have been created
+The P.M.B source code is managed through GitHub. To prepare a local development environment, clone the project repository:
 
-![vpcs](/images/5-Workshop/5.2-Prerequisite/vpcs.png)
+```bash
+git clone https://github.com/squarzyy/GW_AWS-group---FCAJ-2026.git
+cd GW_AWS-group---FCAJ-2026
+```
 
-+ **3 EC2s** have been created
+Install the dependencies in the relevant frontend and backend project directories according to their respective `package.json` files:
 
-![EC2](/images/5-Workshop/5.2-Prerequisite/ec2.png)
+```bash
+npm install
+```
+
+For the frontend, create a production build using the project's configured build command:
+
+```bash
+npm run build
+```
+
+The backend can be started using its configured npm script and the required environment variables.
+
+**Note:** Local development requires the appropriate environment configuration. MongoDB Atlas connection strings and other sensitive credentials must be stored securely and must not be committed to the Git repository.
+
+#### AWS CLI Configuration Verification
+
+Before performing AWS operations, verify that the AWS CLI is configured with the intended AWS identity and deployment region.
+
+Check the active AWS identity:
+
+```bash
+aws sts get-caller-identity
+```
+
+Check the configured default region:
+
+```bash
+aws configure get region
+```
+
+The expected region is:
+
+```text
+ap-southeast-1
+```
+
+The returned identity and region should be checked before proceeding with deployment and resource management.
+
+**Security Note:** Do not include AWS Access Keys, Secret Access Keys, session tokens, database passwords, or MongoDB connection strings in screenshots or report files.
+
+The following sections describe how to deploy the backend on Amazon EC2, host the frontend on Amazon S3, configure CloudFront, and monitor the application using Amazon CloudWatch.

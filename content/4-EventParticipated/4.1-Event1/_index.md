@@ -1,126 +1,178 @@
 ---
 title: "Event 1"
-date: 2024-01-01
+date: 2026-11-25
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
+# AI in Enterprise
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** into your report, including this warning.
-{{% /notice %}}
+### Event Information
 
-# Summary Report: “GenAI-powered App-DB Modernization workshop”
+- **Event Name:** AI in Enterprise
+- **Date:** November 25, 2026
+- **Role:** Attendee
+- **Main Topics:** Enterprise AI, AWS Bedrock AgentCore, AI Security, and Agent Development.
 
-### Event Objectives
+### Purpose of the Event
 
-- Share best practices in modern application design
-- Introduce Domain-Driven Design (DDD) and event-driven architecture
-- Provide guidance on selecting the right compute services
-- Present AI tools to support the development lifecycle
+The event aimed to provide a practical understanding of how Artificial Intelligence can be adopted in enterprise environments rather than being used only for individual or academic experiments.
 
-### Speakers
+The main objectives were:
 
-- **Jignesh Shah** – Director, Open Source Databases
-- **Erica Liu** – Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** – Assc. Specialist SA, Serverless Amazon Web Services
+- Explore the differences between academic AI applications and enterprise-level AI solutions.
+- Understand security requirements when integrating AI into business systems.
+- Learn how cloud infrastructure supports the development and operation of AI applications.
+- Discuss responsible ways to use AI in real-world workflows.
+- Introduce the process of building and configuring AI agents with AWS Bedrock AgentCore.
+
+### Speaker List
+
+The event featured three speakers who shared their knowledge and practical perspectives on enterprise AI:
+
+- **Khang**
+- **Hiếu**
+- **Bảo**
 
 ### Key Highlights
 
-#### Identifying the drawbacks of legacy application architecture
+#### 1. AI Adoption in Enterprise Environments
 
-- Long product release cycles → Lost revenue/missed opportunities  
-- Inefficient operations → Reduced productivity, higher costs  
-- Non-compliance with security regulations → Security breaches, loss of reputation  
+One of the main topics was how large organizations apply AI agents to address operational challenges and improve business processes.
 
-#### Transitioning to modern application architecture – Microservices
+The presentations demonstrated that enterprise AI requires more than connecting an application to a language model. It also involves infrastructure planning, access management, data protection, monitoring, and scalability.
 
-Migrating to a modular system — each function is an **independent service** communicating via **events**, built on three core pillars:
+#### 2. Introduction to AWS Bedrock AgentCore
 
-- **Queue Management**: Handle asynchronous tasks  
-- **Caching Strategy**: Optimize performance  
-- **Message Handling**: Flexible inter-service communication  
+A significant part of the event focused on AWS Bedrock AgentCore and its role in developing and operating AI agents.
 
-#### Domain-Driven Design (DDD)
+The session introduced several important concepts:
 
-- **Four-step method**: Identify domain events → arrange timeline → identify actors → define bounded contexts  
-- **Bookstore case study**: Demonstrates real-world DDD application  
-- **Context mapping**: 7 patterns for integrating bounded contexts  
+- **AgentCore Memory:** Managing information that agents retain and retrieve across interactions.
+- **AgentCore Observability:** Tracking agent activities and understanding how agents execute tasks.
+- **Bedrock AgentCore Gateway Authorization:** Controlling access to tools and resources connected to an agent.
+- **AgentCore Mapping:** Understanding how the components and interactions within an agent environment are organized.
+- **Inbound and Outbound Communication:** Understanding how information enters and leaves an agent workflow.
 
-#### Event-Driven Architecture
+The demonstrations also covered the basic process of configuring an agent, inspecting its responses, and debugging unexpected outputs.
 
-- **3 integration patterns**: Publish/Subscribe, Point-to-point, Streaming  
-- **Benefits**: Loose coupling, scalability, resilience  
-- **Sync vs async comparison**: Understanding the trade-offs  
+#### 3. Challenges of AI Agent Memory
 
-#### Compute Evolution
+The event highlighted that memory management is one of the important challenges when developing intelligent agents.
 
-- **Shared Responsibility Model**: EC2 → ECS → Fargate → Lambda  
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value  
-- **Functions vs Containers**: Criteria for appropriate choice  
+Some major challenges discussed included:
 
-#### Amazon Q Developer
+- **Storage Scalability:** Managing growing amounts of stored information.
+- **Memory Refresh:** Keeping retained information relevant and up to date.
+- **Integration Complexity:** Connecting memory systems with different applications and services.
+- **Privacy and Security:** Preventing sensitive information from being exposed or accessed improperly.
+- **Retrieval Accuracy:** Ensuring that agents retrieve the correct information when responding.
+- **Observability:** Understanding how memory influences agent behavior and decisions.
 
-- **SDLC automation**: From planning to maintenance  
-- **Code transformation**: Java upgrade, .NET modernization  
-- **AWS Transform agents**: VMware, Mainframe, .NET migration  
+These discussions helped clarify why memory management needs to be considered as part of the overall agent architecture.
+
+#### 4. Human-in-the-Loop and Agent Orchestration
+
+Another important concept was Human-in-the-Loop, which introduces human supervision into AI-driven workflows.
+
+The process can be understood through three stages:
+
+- **Request:** The agent receives a task or instruction.
+- **Proposal:** The agent prepares a suggested action or result.
+- **Approval Gate:** A human reviews and approves the proposed action before execution when necessary.
+
+The event also introduced several supporting technologies:
+
+- **Strands:** A framework for building and controlling agent orchestration.
+- **Langfuse:** An observability platform for tracing agent workflows, execution steps, and tool calls.
+
+These tools demonstrate how developers can maintain better control and visibility over AI agent operations.
+
+#### 5. Technical Perspective: AI Security and Data Protection
+
+The technical discussions emphasized that enterprise AI systems must be designed with security as a fundamental requirement.
+
+Important considerations included:
+
+- Protecting AI systems against harmful inputs and malicious requests.
+- Separating training data from users' private information.
+- Preventing unauthorized access to sensitive data such as emails, billing addresses, and personal details.
+- Designing memory systems that can grow without creating performance bottlenecks.
+- Maintaining appropriate access controls when agents interact with external tools and services.
 
 ### Key Takeaways
 
-#### Design Mindset
+#### 1. Understanding Enterprise AI
 
-- **Business-first approach**: Always start from the business domain, not the technology  
-- **Ubiquitous language**: Importance of a shared vocabulary between business and tech teams  
-- **Bounded contexts**: Identifying and managing complexity in large systems  
+The event helped establish a clearer distinction between experimenting with AI and deploying AI in an enterprise environment.
 
-#### Technical Architecture
+A production-ready AI solution must consider several factors beyond model performance:
 
-- **Event storming technique**: Practical method for modeling business processes  
-- Use **event-driven communication** instead of synchronous calls  
-- **Integration patterns**: When to use sync, async, pub/sub, streaming  
-- **Compute spectrum**: Criteria for choosing between VM, containers, and serverless  
+- **Reliability:** Providing consistent and dependable results.
+- **Cost Management:** Controlling infrastructure and model usage expenses.
+- **Security:** Protecting business systems and sensitive information.
+- **Scalability:** Supporting increasing workloads and users.
+- **Data Pipelines:** Managing how information is collected, processed, and accessed.
+- **Monitoring:** Observing system behavior and identifying problems.
 
-#### Modernization Strategy
+This reinforced the idea that successful enterprise AI depends on the entire supporting architecture, not just the AI model itself.
 
-- **Phased approach**: No rushing — follow a clear roadmap  
-- **7Rs framework**: Multiple modernization paths depending on the application  
-- **ROI measurement**: Cost reduction + business agility  
+#### 2. Security-Oriented Design Mindset
 
-### Applying to Work
+Another important lesson was the need to protect information throughout the AI application lifecycle.
 
-- **Apply DDD** to current projects: Event storming sessions with business teams  
-- **Refactor microservices**: Use bounded contexts to define service boundaries  
-- **Implement event-driven patterns**: Replace some sync calls with async messaging  
-- **Adopt serverless**: Pilot AWS Lambda for suitable use cases  
-- **Try Amazon Q Developer**: Integrate into the dev workflow to boost productivity  
+Personal information and business data should be handled separately from model training data, with clear access boundaries.
+
+Memory systems should also be designed carefully to avoid unnecessary data retention, privacy risks, and scalability issues.
+
+#### 3. Responsible AI Development
+
+The Human-in-the-Loop approach demonstrated that AI should not always execute every proposed action automatically.
+
+For sensitive operations, human review and approval provide an additional layer of control and help reduce the impact of incorrect agent decisions.
 
 ### Event Experience
 
-Attending the **“GenAI-powered App-DB Modernization”** workshop was extremely valuable, giving me a comprehensive view of modernizing applications and databases using advanced methods and tools. Key experiences included:
+Attending the **AI in Enterprise** event was an interesting experience that expanded my understanding of how AI systems are designed and operated in real business environments.
 
-#### Learning from highly skilled speakers
-- Experts from AWS and major tech organizations shared **best practices** in modern application design.  
-- Through real-world case studies, I gained a deeper understanding of applying **DDD** and **Event-Driven Architecture** to large projects.  
+#### 1. Learning from the Speakers
 
-#### Hands-on technical exposure
-- Participating in **event storming** sessions helped me visualize how to **model business processes** into domain events.  
-- Learned how to **split microservices** and define **bounded contexts** to manage large-system complexity.  
-- Understood trade-offs between **synchronous and asynchronous communication** and integration patterns like **pub/sub, point-to-point, streaming**.  
+The speakers introduced technical concepts through practical explanations and demonstrations.
 
-#### Leveraging modern tools
-- Explored **Amazon Q Developer**, an AI tool for SDLC support from planning to maintenance.  
-- Learned to **automate code transformation** and pilot serverless with **AWS Lambda** to improve productivity.  
+I gained a better understanding of the architecture behind AI agents, especially how memory, authorization, observability, and orchestration work together.
 
-#### Networking and discussions
-- The workshop offered opportunities to exchange ideas with experts, peers, and business teams, enhancing the **ubiquitous language** between business and tech.  
-- Real-world examples reinforced the importance of the **business-first approach** rather than focusing solely on technology.  
+The discussions also changed my perspective on AI from simply using existing tools to understanding how intelligent systems can be built and managed.
 
-#### Lessons learned
-- Applying DDD and event-driven patterns reduces **coupling** while improving **scalability** and **resilience**.  
-- Modernization requires a **phased approach** with **ROI measurement**; rushing the process can be risky.  
-- AI tools like Amazon Q Developer can significantly **boost productivity** when integrated into the current workflow.  
+#### 2. Exploring Agent Development
 
-#### Some event photos
-*Add your event photos here*  
+The demonstrations of AWS Bedrock AgentCore helped me become more familiar with the process of configuring agents and examining their outputs.
 
-> Overall, the event not only provided technical knowledge but also helped me reshape my thinking about application design, system modernization, and cross-team collaboration.
+Learning about debugging, memory management, and authorization provided useful ideas for further experimentation with AI development.
+
+#### 3. Interactive Activities and Networking
+
+The event also included interactive mini-games, which created an engaging learning environment.
+
+In addition, having opportunities to communicate with other participants and experienced members helped me exchange perspectives, learn from different experiences, and expand my professional connections.
+
+#### 4. Personal Motivation and Future Direction
+
+One of the most valuable outcomes was gaining motivation to explore AI development beyond simply using online AI services.
+
+I became more interested in experimenting with local AI models and understanding how to manage their data, memory, and security.
+
+The event also encouraged me to pay more attention to responsible AI design and the infrastructure required to operate AI applications reliably.
+
+### Event Photos
+
+The following photograph captures a moment from the AI in Enterprise event.
+
+<img width="2048" height="1536" alt="AI in Enterprise event participation" src="https://github.com/user-attachments/assets/b8867e27-e214-455e-af50-2942e764c1ac" />
+
+### Conclusion
+
+The AI in Enterprise event provided valuable exposure to enterprise AI architecture, AWS Bedrock AgentCore, agent memory, security, and observability.
+
+Beyond the technical knowledge, the event encouraged a more responsible and systematic approach to AI development. It highlighted that building useful AI applications requires careful consideration of data protection, scalability, cost, and human supervision.
+
+Overall, this experience strengthened my interest in AI engineering and motivated me to continue exploring how AI agents and local AI models can be developed and operated effectively.

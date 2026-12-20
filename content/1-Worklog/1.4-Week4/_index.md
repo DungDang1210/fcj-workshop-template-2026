@@ -1,57 +1,45 @@
 ---
 title: "Week 4 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### 1. Weekly Objectives
 
-### Week 4 Objectives:
+- Learn the fundamental security mechanisms and access management concepts in AWS.
+- Understand the role of Security Groups in controlling inbound and outbound network traffic for AWS resources.
+- Understand IAM Roles and how permissions allow AWS services to interact with each other, building on previously acquired IAM knowledge.
+- Learn how to manage and access EC2 instances using AWS Systems Manager (SSM).
+- Explore Amazon CloudWatch and its resource monitoring capabilities.
+- Strengthen knowledge of AWS infrastructure security, access management, and operations.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+### 2. Tasks Completed During the Week
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Day | Tasks Performed | Start Date | End Date | Learning Resources |
+|---|---|---|---|---|
+| Monday | - Review fundamental security and access management concepts in AWS.<br>- Explore the relationship between network security and identity and access management in an AWS environment. | 02/11/2026 | 02/11/2026 | [AWS IAM Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html); [Amazon VPC Workshop](https://000003.awsfcaj.com/) |
+| Tuesday | - Learn about Security Groups and their role in controlling network traffic to and from AWS resources.<br>- Study Inbound Rules and Outbound Rules.<br>- Become familiar with protocols, ports, and allowed IP addresses. | 03/11/2026 | 03/11/2026 | [Amazon EC2 Security Groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html) |
+| Wednesday | - Learn about IAM Roles and the differences between IAM Users and IAM Roles.<br>- Understand how IAM Roles grant permissions to AWS services instead of relying on directly stored credentials.<br>- Explore the relationship between IAM Roles, Trust Policies, and EC2 Instance Profiles. | 04/11/2026 | 04/11/2026 | [IAM Roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) |
+| Thursday | - Learn about AWS Systems Manager (SSM) and the Session Manager feature.<br>- Understand how to manage and access EC2 instances without directly using SSH.<br>- Explore how IAM Roles work with Systems Manager to allow EC2 instances to use this management service. | 05/11/2026 | 05/11/2026 | [AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html) |
+| Friday | - Learn about Amazon CloudWatch and its resource monitoring capabilities.<br>- Explore CloudWatch Metrics and CloudWatch Logs.<br>- Understand how to monitor EC2 instance activity and server logs. | 06/11/2026 | 06/11/2026 | [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) |
 
+### 3. Weekly Results
 
-### Week 4 Achievements:
+- Understood fundamental security and access management concepts in an AWS environment.
+- Understood the role of Security Groups in controlling network traffic and protecting AWS resources.
+- Learned to distinguish between Inbound Rules and Outbound Rules and understood how access is controlled through ports and network protocols.
+- Expanded IAM knowledge by learning about IAM Roles, Trust Policies, and EC2 Instance Profiles.
+- Understood how to grant EC2 instances permissions to use AWS services without storing access credentials directly on the server.
+- Learned the functions of AWS Systems Manager and Session Manager for managing EC2 instances.
+- Understood how Amazon CloudWatch monitors Metrics and Logs.
+- Strengthened foundational knowledge of infrastructure security, access management, and server monitoring in preparation for future AWS infrastructure tasks.
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+1. AWS Identity and Access Management – Introduction: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+2. Amazon EC2 – Security Groups: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html
+3. AWS Identity and Access Management – IAM Roles: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+4. AWS Systems Manager – User Guide: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html
+5. Amazon CloudWatch – User Guide: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html

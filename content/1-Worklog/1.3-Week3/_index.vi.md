@@ -1,59 +1,42 @@
 ---
 title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
+date: 2026-10-26
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### 1. Mục tiêu tuần 3
 
-### Mục tiêu tuần 3:
+- Tìm hiểu cấu trúc và các thành phần chính trong hệ thống mạng Amazon VPC.
+- Tìm hiểu CIDR Block và cách phân chia địa chỉ IP cho các Subnet.
+- Nắm được vai trò và sự khác biệt giữa Public Subnet và Private Subnet.
+- Tìm hiểu Internet Gateway và Route Table trong việc kết nối, định tuyến lưu lượng mạng.
+- Hiểu cách các thành phần mạng kết hợp với nhau để thiết lập môi trường mạng có khả năng truy cập Internet trên AWS.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### 2. Các công việc đã thực hiện trong tuần
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+| Thứ | Công việc đã thực hiện | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+|---|---|---|---|---|
+| Thứ 2 | - Tìm hiểu tổng quan cấu trúc mạng Amazon VPC và các thành phần chính.<br>- Tìm hiểu CIDR Block và cách xác định dải địa chỉ IPv4 trong Amazon VPC. | 26/10/2026 | 26/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Thứ 3 | - Tìm hiểu cách chia dải địa chỉ mạng thành các Subnet để tổ chức tài nguyên AWS.<br>- Tìm hiểu Public Subnet và Private Subnet, phân biệt mục đích sử dụng và đặc điểm của từng loại. | 27/10/2026 | 27/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Thứ 4 | - Tìm hiểu Internet Gateway và vai trò của dịch vụ trong việc kết nối VPC với Internet.<br>- Tìm hiểu cách liên kết Internet Gateway với VPC để hỗ trợ lưu lượng mạng ra vào Internet. | 28/10/2026 | 28/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Thứ 5 | - Tìm hiểu Route Table và chức năng định tuyến lưu lượng mạng.<br>- Tìm hiểu cách liên kết Route Table với Subnet và sử dụng Internet Gateway làm tuyến đường truy cập Internet. | 29/10/2026 | 29/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/) |
+| Thứ 6 | - Tổng hợp mối liên hệ giữa VPC, CIDR Block, Subnet, Internet Gateway và Route Table.<br>- Ôn tập cách các thành phần mạng phối hợp để thiết lập môi trường mạng AWS có khả năng truy cập Internet. | 30/10/2026 | 30/10/2026 | [AWS VPC Workshop](https://000003.awsfcaj.com/); [Amazon VPC Documentation](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
 
+### 3. Kết quả đạt được trong tuần 3
 
-### Kết quả đạt được tuần 3:
+- Hiểu được cấu trúc cơ bản và các thành phần chính của Amazon VPC.
+- Hiểu được cách tổ chức địa chỉ IP và phân chia mạng bằng CIDR Block trong Amazon VPC.
+- Phân biệt được Public Subnet và Private Subnet, cũng như mục đích sử dụng của từng loại.
+- Nắm được vai trò của Internet Gateway trong việc kết nối VPC với Internet.
+- Hiểu được cách Route Table định tuyến lưu lượng mạng và liên kết với Subnet.
+- Nắm được mối liên hệ giữa VPC, Subnet, Internet Gateway và Route Table trong quá trình thiết lập hạ tầng mạng AWS.
+- Có kiến thức nền tảng để tiếp tục tìm hiểu về Security Group và các cơ chế bảo mật mạng.
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### 4. References (Tài liệu tham khảo)
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+1. AWS FCJ Workshop – VPC: [https://000003.awsfcaj.com/](https://000003.awsfcaj.com/)
+2. Amazon VPC Documentation: [https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+3. Internet Gateway Documentation: [https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html)
+4. Route Tables Documentation: [https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html)
